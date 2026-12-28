@@ -2,7 +2,7 @@
 
 > Watch the keys shuffle, then select the correct key. Every round carries a code you can share.
 
-**[▶ Play it now](https://reperium.github.io/Limbo-Keys/LIMBO%20Keys.html)** · [Repository](https://github.com/Reperium/LIMBO-Keys)
+**[▶ Play](https://reperium.github.io/LIMBO-Keys/LIMBO%20Keys.html)** · [Repository](https://github.com/Reperium/LIMBO-Keys)
 
 8 keys start on a 2×4 array. One of them flashes green for a moment, but they all become red. The keys shuffle through the dark, and the board morphs into a spinning ring that glows one key at a time. Click the moment the previously green key lights up.
 
@@ -42,13 +42,13 @@ Plus three toggles:
 
 All settings persist in `localStorage` and survive reloads.
 
-### ⏱️ HUD & score
+### ⏱️ Display
 
-- The **HUD** covers the whole round: shuffle counter (`07 / 24`) with the *name of the move currently on screen*, a millisecond stopwatch, and a frame counter.
+- The **display** covers the whole round: shuffle counter (`07 / 24`) with the *name of the move currently on screen*, a millisecond stopwatch, and a frame counter.
 - **Victories / Quits / Failures** tallies persist across visits and stay consistent across multiple open tabs.
 - The tab **favicon recolors itself** to the last round's correct key — and remembers it for your next visit.
 
-### 📱 Installable, portable, responsive
+### 📱 File
 
 - **PWA-ready**: a manifest is generated at load time, so the browser's own install flow ("Download Application") puts the game on a home screen as a standalone app when available.
 - **Download Static File** saves a byte-faithful copy of the game itself — fetched from the host when reachable, rebuilt from a pristine DOM snapshot when opened from disk. Either way the saved file is the complete game, audio and video included.
@@ -78,7 +78,7 @@ All settings persist in `localStorage` and survive reloads.
 
 Nothing to build, nothing to install:
 
-- **Online:** open the [hosted game](https://reperium.github.io/Limbo-Keys/LIMBO%20Keys.html).
+- **Online:** open the [hosted game](https://reperium.github.io/LIMBO-Keys/LIMBO%20Keys.html).
 - **Offline:** download `LIMBO Keys.html` (in-game via *Download Static File*) and open it in any modern browser — it works entirely from `file://`.
 
 A round can also be deep-linked: the result screen's URL encodes `#seed=<code>` (and its modifier), so a shared link opens straight into that exact round's settings.
@@ -87,8 +87,6 @@ A round can also be deep-linked: the result screen's URL encodes `#seed=<code>` 
 
 - Vanilla HTML/CSS/JS in a single file — no dependencies, no framework, no build.
 - Determinism from `mulberry32` seeded streams plus 32-bit avalanche mixing; the shuffle move table is part of the contract (it must stay byte-identical for old codes to replay).
-- The Web Animations API drives the board; CSS custom properties keep stylesheet and script easings, timings and tokens in lockstep.
+- The Web Animations API drives the board. CSS custom properties keep stylesheet and script easings, timings and tokens in lockstep.
 - Roboto and Roboto Mono ship embedded as base64 WOFF2 under their Google Fonts licenses, so the right letters are on screen before the first paint.
 - The stylesheet renders a complete static page; the board, reveal row and copy buttons are stamped from templates at load and stay hidden without JavaScript.
-
----
